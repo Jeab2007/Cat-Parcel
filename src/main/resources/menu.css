@@ -56,3 +56,32 @@
     -fx-font-size: 13px;
 }
 .route-stop:focused { -fx-border-insets: 1 3 5 1; -fx-border-color: #fff2aa; }
+
+.mission-ticket { -fx-text-fill: #b7c8a9; -fx-font-size: 14px; }
+.mission-speaker { -fx-text-fill: -port-gold; -fx-font-size: 29px; -fx-font-weight: 600; }
+.mission-dialogue { -fx-text-fill: -port-paper; -fx-font-size: 19px; }
+.mission-hint {
+    -fx-background-color: #294f46;
+    -fx-text-fill: #f8e1a8;
+    -fx-padding: 6 10;
+}
+.mission-back { -fx-padding: 9 13 13 11; }
+
+.mission-scene-page {
+    -fx-background-color: #102b2b, #224742, #102b2b;
+    -fx-background-insets: 0, 12, 14;
+    -fx-padding: 22;
+}
+.mission-scene-card {
+    -fx-background-color: #775842, #142f2f;
+    -fx-background-insets: 0, 3;
+    -fx-padding: 12;
+}
+.mission-dialogue-box {
+    -fx-background-color: #c68854, #234841, #183c3b;
+    -fx-background-insets: 0, 2, 5;
+    -fx-padding: 12 16;
+    -fx-spacing: 5;
+}
+.mission-dialogue-box .mission-speaker { -fx-font-size: 24px; }
+.mission-dialogue-box .mission-dialogue { -fx-font-size: 18px; }

@@ -1,0 +1,282 @@
+@startuml
+class org.logic.RollingCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.SealedCrate {
++ Position destination(Board,Direction)
+}
+
+class org.ui.MenuArtwork {
+~ {static} ImageView home()
+~ {static} Pane missionScene(String,ImageView)
+~ {static} Canvas route(int,int,Point2D[])
+~ {static} Canvas lock()
+~ {static} Canvas missionFlag()
+- {static} Image load(String,int,int)
+- {static} void road(GraphicsContext,Point2D[],int,String,double)
+}
+
+class org.logic.AllCratesGoal {
++ boolean isComplete(Board)
+}
+
+class org.ui.MissionRequest {
+- String speaker
+- String dialogue
+- String hint
+- String artwork
+- {static} Map<Integer,MissionRequest> BY_LEVEL
+~ {static} MissionRequest forLevel(int)
++ String artwork()
++ String speaker()
++ String hint()
++ String dialogue()
+}
+
+
+abstract class org.logic.Crate {
+- Position position
++ Position position()
+~ void moveTo(Position)
+# Position oneCell(Board,Direction)
++ {abstract}Position destination(Board,Direction)
+}
+
+
+class org.logic.FruitCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.CardboardCrateGoal {
++ boolean isComplete(Board)
+}
+
+class org.ui.GameSound {
+- Clip push
+- Clip delivered
+- boolean enabled
+- Clip load(String)
+~ void toggle()
+~ boolean enabled()
+~ void playPush(boolean)
+~ void close()
+}
+
+
+class org.ui.CampaignProgress {
+- Path file
+- int total
+- int completed
+~ int completed()
+~ boolean canPlay(int)
+~ void finish(int)
+}
+
+
+class org.logic.CardboardCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.SparePartsCrate {
++ Position destination(Board,Direction)
+}
+
+class org.Main {
++ {static} void main(String[])
+}
+
+enum org.logic.Direction {
++  UP
++  DOWN
++  LEFT
++  RIGHT
+~ int dx
+~ int dy
+}
+
+class org.ui.BoardView {
+- {static} int TILE
+- {static} Map<Class<? extends Crate>,ParcelArt> MISSION_PARCELS
+- {static} Map<TargetType,ParcelArt> PAD_ART
+- Map<String,Image> images
+~ {static} ParcelArt missionCrateArt(Crate)
+~ {static} ParcelArt targetArt(TargetType)
+~ ImageView sprite(String,int)
+~ ImageView homeCat()
+- Image loadSprite(String,int)
+~ void draw(Board)
+- String crateArt(Crate)
+}
+
+
+class org.ui.BoardView$ParcelArt {
+- String sprite
+- String label
+- String hint
++ String label()
++ String sprite()
++ String hint()
+}
+
+
+interface org.logic.LevelGoal {
+~ boolean isComplete(Board)
+}
+
+enum org.logic.TargetType {
++  NONE
++  ANY
++  CARDBOARD
++  ROLLING
+~ {static} TargetType fromTile(char)
+~ boolean accepts(Crate)
+}
+
+
+class org.logic.Level {
+- String name
+- String order
+- List<String> rows
+- LevelGoal goal
++ {static} List<Level> CAMPAIGN
+- {static} Level deliverAll(String,String,String)
++ List<String> rows()
++ LevelGoal goal()
++ String order()
++ String name()
+}
+
+
+class org.logic.Board {
+- Level level
+- List<Crate> crates
+- Deque<Move> history
+- Position player
++ int width()
++ int height()
++ Position player()
++ List<Crate> crates()
++ int steps()
++ boolean isComplete()
+- char tile(Position)
++ boolean isWall(Position)
++ boolean isTarget(Position)
++ TargetType targetType(Position)
++ EnumSet<TargetType> targetTypes()
++ boolean isDelivered(Crate)
++ Crate crateAt(Position)
++ boolean isFree(Position)
++ boolean move(Direction)
++ boolean undo()
+}
+
+
+class org.logic.Board$Move {
+- Position playerBefore
+- Crate pushed
+- Position crateBefore
++ Position playerBefore()
++ Position crateBefore()
++ Crate pushed()
+}
+
+
+class org.ui.MenuScreens {
+- {static} int MAP_WIDTH
+- {static} int ROW_HEIGHT
+- {static} int PER_ROW
+~ {static} Parent home(ImageView,Runnable)
+~ {static} Parent missionIntro(int,MissionRequest,ImageView,Runnable,Runnable)
+~ {static} Parent levelMap(CampaignProgress,IntConsumer,Runnable)
+- {static} Point2D stop(int)
+- {static} Label label(String,String)
+- {static} Button button(String,String,Runnable)
+}
+
+
+class org.ui.CatParcelApp {
+- BoardView boardView
+- HBox cardboardLegend
+- HBox briefcaseLegend
+- HBox rollingLegend
+- VBox specialLegend
+- VBox targetLegend
+- Region orderSpacer
+- GameSound sound
+- Label title
+- Label brief
+- Label ticket
+- Label progress
+- Label status
+- Button undo
+- Button reset
+- Button next
+- Button audio
+- CampaignProgress campaign
+- Scene scene
+- Parent gameScreen
+- int levelIndex
+- Board board
++ void start(Stage)
+- Parent createHomeScreen()
+- void showLevelMap()
+- void openLevel(int)
+- void startLevel(int)
+- Parent createGameScreen()
+- HBox legend(String,String,String)
+- {static} Label label(String,String)
+- {static} HBox row(double,javafx.scene.Node)
+- {static} Region spacer()
+- {static} Button button(String,Runnable)
+- void keyPressed(KeyEvent)
+- void move(Direction)
+- void undo()
+- void reset()
+- void updateLegends()
+- void showLegend(Region,boolean)
+- void advance()
+- void toggleSound()
+- void refresh(String)
++ void stop()
+}
+
+
+class org.logic.RollingCrateGoal {
++ boolean isComplete(Board)
+}
+
+class org.logic.Briefcase {
++ Position destination(Board,Direction)
+}
+
+class org.logic.Position {
+- int x
+- int y
++ Position step(Direction)
++ int x()
++ int y()
+}
+
+
+class org.logic.CargoCrate {
++ Position destination(Board,Direction)
+}
+
+
+
+org.logic.Crate <|-- org.logic.RollingCrate
+org.logic.Crate <|-- org.logic.SealedCrate
+org.logic.LevelGoal <|.. org.logic.AllCratesGoal
+org.logic.Crate <|-- org.logic.FruitCrate
+org.logic.LevelGoal <|.. org.logic.CardboardCrateGoal
+org.logic.Crate <|-- org.logic.CardboardCrate
+org.logic.Crate <|-- org.logic.SparePartsCrate
+javafx.scene.layout.GridPane <|-- org.ui.BoardView
+org.ui.BoardView +.. org.ui.BoardView$ParcelArt
+org.logic.Board +.. org.logic.Board$Move
+javafx.application.Application <|-- org.ui.CatParcelApp
+org.logic.LevelGoal <|.. org.logic.RollingCrateGoal
+org.logic.Crate <|-- org.logic.Briefcase
+org.logic.Crate <|-- org.logic.CargoCrate
+@enduml

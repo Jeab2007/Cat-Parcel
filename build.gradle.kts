@@ -2,7 +2,7 @@ plugins {
     application
 }
 
-group = "org.example"
+group = "org"
 version = "1.0"
 
 repositories { mavenCentral() }
@@ -24,7 +24,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-application { mainClass.set("org.example.Main") }
+application { mainClass.set("org.Main") }
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
     options.release.set(17)
