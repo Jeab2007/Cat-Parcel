@@ -1,0 +1,76 @@
+.root {
+    -port-ink: #183c3b;
+    -port-deep: #102b2b;
+    -port-teal: #30605a;
+    -port-paper: #f4e3bd;
+    -port-brick: #b85c45;
+    -port-gold: #f2b84b;
+    -fx-font-family: "IBM Plex Sans Thai";
+    -fx-font-size: 16px;
+    -fx-background-color: -port-deep;
+}
+.label { -fx-text-fill: -port-paper; }
+.header {
+    -fx-background-color: -port-ink;
+    -fx-padding: 12 20 14;
+    -fx-border-color: transparent transparent -port-gold transparent;
+    -fx-border-width: 0 0 3 0;
+}
+.brand { -fx-font-family: "Press Start 2P"; -fx-font-size: 21px; -fx-text-fill: -port-paper; }
+.subtitle { -fx-font-size: 15px; -fx-text-fill: #bbd2b5; }
+.main { -fx-padding: 18 18 20; }
+.board {
+    -fx-background-color: #8a4d40, #452d33, #1c282b;
+    -fx-background-insets: 0, 2, 5;
+    -fx-padding: 7;
+    -fx-alignment: center;
+}
+.order {
+    -fx-background-color: #b78c61, -port-paper;
+    -fx-background-insets: 0, 3;
+    -fx-padding: 15 13;
+}
+.eyebrow { -fx-font-size: 14px; -fx-text-fill: #554436; }
+.progress {
+    -fx-background-color: #dbc28f;
+    -fx-border-color: #b3976d;
+    -fx-text-fill: -port-ink;
+    -fx-font-weight: 600;
+    -fx-padding: 2 9;
+}
+.level-title { -fx-font-size: 21px; -fx-font-weight: 600; -fx-text-fill: -port-ink; }
+.brief { -fx-font-size: 15px; -fx-text-fill: #53463d; }
+.legend-title {
+    -fx-border-color: #bc9a70 transparent transparent transparent;
+    -fx-padding: 6 0 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: #694936;
+}
+.legend-name { -fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #243e3b; }
+.legend-note { -fx-font-size: 13px; -fx-text-fill: #614a3b; }
+.game-actions { -fx-background-color: #183632; -fx-padding: 9; }
+.status { -fx-text-fill: #d5dbc2; -fx-font-size: 14px; -fx-padding: 4 6; }
+.success {
+    -fx-border-color: -port-gold;
+    -fx-border-width: 2;
+    -fx-text-fill: #ffe2a1;
+    -fx-font-weight: 600;
+    -fx-padding: 4 8;
+}
+.button {
+    -fx-background-color: #0b2426, #bc9b65, #f4e3bd;
+    -fx-background-insets: 0, 0 2 4 0, 2 4 7 2;
+    -fx-background-radius: 0;
+    -fx-text-fill: #193936;
+    -fx-padding: 7 13 11 11;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #0b2426, #c29b57, #ffecc7; }
+.button:focused {
+    -fx-border-color: -port-gold;
+    -fx-border-width: 2;
+    -fx-border-insets: -2 -1 1 -2;
+}
+.button:disabled { -fx-opacity: 0.58; }
+.primary { -fx-background-color: #092729, #a96b3c, -port-gold; -fx-font-weight: 600; }
+.primary:hover { -fx-background-color: #092729, #bd8148, #ffd377; }

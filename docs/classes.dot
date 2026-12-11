@@ -1,0 +1,30 @@
+digraph CatParcel {
+ graph [rankdir=TB, bgcolor="#fffaf0", pad=0.25, nodesep=0.32, ranksep=0.55, fontname="Helvetica", label="Cat Parcel   /   class diagram", labelloc=t, fontsize=22];
+ node [shape=record, fontname="Helvetica", fontsize=11, style=filled, fillcolor="#fff4d7", color="#70685a", margin="0.12,0.08"];
+ edge [fontname="Helvetica", fontsize=9, color="#546a64"];
+ Main [label="{Main|+ main(args)}"];
+ App [label="{CatParcelApp|− levelIndex|+ start(stage)\l− move(direction)\l− advance()\l}"];
+ View [label="{BoardView|~ draw(board)\l~ sprite(key, size)\l}"];
+ Sound [label="{GameSound|~ playPush(completed)\l~ toggle()\l}"];
+ Board [label="{Board|− player : Position\l− history : Deque\l|+ move(direction)\l+ undo()\l+ isFree(cell)\l+ isComplete()\l}"];
+ Move [label="{Board.Move (record)|playerBefore, pushed, crateBefore}"];
+ Crate [label="{«abstract» Crate|− position : Position|+ destination(board, direction)\l~ moveTo(destination)\l}"];
+ Box [label="{CardboardCrate|+ destination(board, direction)}"];
+ Cart [label="{RollingCrate|+ destination(board, direction)}"];
+ Level [label="{Level (record)|name, order, rows, goal\l+ CAMPAIGN\l}"];
+ Goal [label="{«interface» LevelGoal|+ isComplete(board)}", fillcolor="#d6ebdf"];
+ All [label="{AllCratesGoal|+ isComplete(board)}"];
+ Rolling [label="{RollingCrateGoal|+ isComplete(board)}"];
+ Position [label="{Position (record)|x, y|+ step(direction)}"];
+ Direction [label="{Direction (enum)|UP, DOWN, LEFT, RIGHT}"];
+ Main -> App [style=dashed,label="launch"];
+ Menus [label="{MenuScreens|~ home(...)\l~ levelMap(...)\l}"];
+ Art [label="{MenuArtwork|~ home()\l~ route(...)\l~ lock()\l}"];
+ Progress [label="{CampaignProgress|− completed : int|~ canPlay(index)\l~ finish(index)\l}"];
+ App -> Board; App -> View; App -> Sound; App -> Progress;
+ App -> Menus [style=dashed]; Menus -> Art [style=dashed]; Menus -> Progress [style=dashed];
+ View -> Board [style=dashed,label="reads"];
+ Board -> Level; Board -> Move [label="history"]; Board -> Crate [label="1..*"]; Crate -> Position; Position -> Direction [style=dashed];
+ Box -> Crate [arrowhead=empty]; Cart -> Crate [arrowhead=empty];
+ Level -> Goal; All -> Goal [style=dashed, arrowhead=empty]; Rolling -> Goal [style=dashed, arrowhead=empty];
+}
