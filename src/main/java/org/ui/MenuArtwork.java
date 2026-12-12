@@ -9,13 +9,26 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.StrokeLineCap;
 
+/** Supplies pixel-art backgrounds and draws the route, flags and lock icons. */
 final class MenuArtwork {
     private MenuArtwork() {}
 
+    /**
+     * Loads the harbor illustration.
+     *
+     * @return the home screen background
+     */
     static ImageView home() {
         return new ImageView(load("port-home", 452, 500));
     }
 
+    /**
+     * Overlays the cat on the mission illustration.
+     *
+     * @param artwork the mission background asset name
+     * @param cat the cat image view
+     * @return the combined scene
+     */
     static Pane missionScene(String artwork, ImageView cat) {
         ImageView backdrop = new ImageView(load(artwork, 736, 0));
         cat.setFitWidth(96);
@@ -24,6 +37,14 @@ final class MenuArtwork {
         return new Pane(backdrop, cat);
     }
 
+    /**
+     * Draws a continuous route through the same coordinates used to place the level buttons.
+     *
+     * @param width the width in pixels
+     * @param height the height in pixels
+     * @param stops the button centers in campaign order
+     * @return the rendered map canvas
+     */
     static Canvas route(int width, int height, Point2D[] stops) {
         // Paint at half resolution so the road and the decorations share the same pixel size.
         Canvas small = new Canvas(width / 2, (height + 1) / 2);
@@ -41,6 +62,11 @@ final class MenuArtwork {
         return map;
     }
 
+    /**
+     * Draws the lock marker for a level that is still unavailable.
+     *
+     * @return the lock icon
+     */
     static Canvas lock() {
         Canvas canvas = new Canvas(14, 12);
         GraphicsContext g = canvas.getGraphicsContext2D();
@@ -54,6 +80,11 @@ final class MenuArtwork {
         return canvas;
     }
 
+    /**
+     * Draws the flag marker for a level with a mission request.
+     *
+     * @return the mission flag icon
+     */
     static Canvas missionFlag() {
         Canvas flag = new Canvas(18, 21);
         flag.setMouseTransparent(true);

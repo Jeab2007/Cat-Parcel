@@ -1,7 +1,12 @@
 package org.logic;
 
-/** Moves exactly two cells when the entire path is clear. */
+/** Briefcase that moves exactly two cells when both cells are clear. */
 public final class Briefcase extends Crate {
+    /**
+     * Creates the parcel at its starting cell.
+     *
+     * @param start the initial position
+     */
     public Briefcase(Position start) {
         super(start);
     }

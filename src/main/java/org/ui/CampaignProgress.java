@@ -10,6 +10,12 @@ final class CampaignProgress {
     private final int total;
     private int completed;
 
+    /**
+     * Loads the number of consecutive completed levels from disk.
+     *
+     * @param file the file that stores campaign progress
+     * @param total the total number of levels
+     */
     CampaignProgress(Path file, int total) {
         this.file = file;
         this.total = total;
@@ -21,14 +27,30 @@ final class CampaignProgress {
         }
     }
 
+    /**
+     * Returns the recorded progress for the current session.
+     *
+     * @return the number of consecutive completed levels
+     */
     int completed() {
         return completed;
     }
 
+    /**
+     * Checks whether a campaign level is available to open.
+     *
+     * @param index the zero-based level index
+     * @return whether the level is unlocked and in the campaign
+     */
     boolean canPlay(int index) {
         return index >= 0 && index < total && index <= completed;
     }
 
+    /**
+     * Records newly completed progress and attempts to save it.
+     *
+     * @param index the zero-based index of the level just completed
+     */
     void finish(int index) {
         if (!canPlay(index) || index < completed) return;
         completed = index + 1;

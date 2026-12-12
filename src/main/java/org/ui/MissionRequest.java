@@ -2,7 +2,14 @@ package org.ui;
 
 import java.util.Map;
 
-/** The request the player sees before starting a special level. */
+/**
+ * An illustrated request displayed before a special level.
+ *
+ * @param speaker the character name
+ * @param dialogue the request text
+ * @param hint the optional gameplay hint
+ * @param artwork the background asset name
+ */
 record MissionRequest(String speaker, String dialogue, String hint, String artwork) {
     private static final Map<Integer, MissionRequest> BY_LEVEL = Map.of(
             5, new MissionRequest("นักธุรกิจที่ท่าเรือ",
@@ -22,6 +29,12 @@ record MissionRequest(String speaker, String dialogue, String hint, String artwo
                     "ลังประทับตราจะล็อกเมื่อจอดบนดาว กด Z เพื่อย้อนก้าวได้", "mission-master")
     );
 
+    /**
+     * Finds the request associated with a campaign level.
+     *
+     * @param levelNumber the one-based level number
+     * @return the mission request or {@code null} for a regular level
+     */
     static MissionRequest forLevel(int levelNumber) {
         return BY_LEVEL.get(levelNumber);
     }

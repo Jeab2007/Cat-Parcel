@@ -7,6 +7,7 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import java.io.IOException;
 
+/** Loads and plays the push and delivery clips. */
 final class GameSound {
     private final Clip push = load("push");
     private final Clip delivered = load("delivered");
@@ -23,9 +24,20 @@ final class GameSound {
         }
     }
 
+    /** Toggles whether sound effects are enabled. */
     void toggle() { enabled = !enabled; }
+    /**
+     * Reads the current sound setting.
+     *
+     * @return whether sound effects are enabled
+     */
     boolean enabled() { return enabled; }
 
+    /**
+     * Plays the push sound or the success sound if audio is available and enabled.
+     *
+     * @param completed whether the push completed the level
+     */
     void playPush(boolean completed) {
         Clip clip = completed ? delivered : push;
         if (enabled && clip != null) {
@@ -35,6 +47,7 @@ final class GameSound {
         }
     }
 
+    /** Releases any loaded audio clips. */
     void close() {
         if (push != null) push.close();
         if (delivered != null) delivered.close();

@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import org.logic.Level;
 
+/** Builds the home page, mission introductions and level selection map. */
 final class MenuScreens {
     private static final int MAP_WIDTH = 810;
     private static final int ROW_HEIGHT = 158;
@@ -21,6 +22,13 @@ final class MenuScreens {
 
     private MenuScreens() {}
 
+    /**
+     * Builds the first screen shown to the player.
+     *
+     * @param cat the cat illustration
+     * @param openMap the action for the play button
+     * @return the home screen root
+     */
     static Parent home(ImageView cat, Runnable openMap) {
         Label title = label("CAT\nPARCEL", "home-title");
         Label subtitle = label("ไปรษณีย์แมวแห่งเมืองท่า", "home-subtitle");
@@ -38,6 +46,16 @@ final class MenuScreens {
         return page;
     }
 
+    /**
+     * Builds a mission screen with a background and a dialogue box.
+     *
+     * @param levelNumber the one-based number printed on the mission ticket
+     * @param request the text, hint and artwork for the mission
+     * @param cat the cat illustration
+     * @param startLevel the action for the start button
+     * @param goBack the action for returning to the map
+     * @return the mission screen root
+     */
     static Parent missionIntro(int levelNumber, MissionRequest request, ImageView cat,
                                Runnable startLevel, Runnable goBack) {
         Label ticket = label("ใบส่งของ  %02d".formatted(levelNumber), "mission-ticket");
@@ -66,6 +84,14 @@ final class MenuScreens {
         return page;
     }
 
+    /**
+     * Builds a scrollable campaign map from level data and saved progress.
+     *
+     * @param progress the current campaign progress
+     * @param openLevel action receiving the selected level index
+     * @param goHome action for the home button
+     * @return the level selection screen root
+     */
     static Parent levelMap(CampaignProgress progress, IntConsumer openLevel, Runnable goHome) {
         int total = Level.CAMPAIGN.size();
         Point2D[] route = new Point2D[total];

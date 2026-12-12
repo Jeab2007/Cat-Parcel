@@ -1,6 +1,12 @@
 package org.logic;
 
+/** Cargo crate that slides through up to two clear cells on each push. */
 public final class CargoCrate extends Crate {
+    /**
+     * Creates the parcel at its starting cell.
+     *
+     * @param start the initial position
+     */
     public CargoCrate(Position start) {
         super(start);
     }

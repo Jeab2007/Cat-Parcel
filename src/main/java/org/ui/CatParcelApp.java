@@ -13,6 +13,11 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import org.logic.*;
 
+/**
+ * JavaFX application coordinating navigation, input, sound and board updates.
+ *
+ * @see Board
+ */
 public final class CatParcelApp extends Application {
     private final BoardView boardView = new BoardView();
     private final HBox cardboardLegend = legend("box", "กล่องกระดาษ", "ขยับครั้งละ 1 ช่อง");
@@ -38,6 +43,11 @@ public final class CatParcelApp extends Application {
     private int levelIndex;
     private Board board;
 
+    /**
+     * Loads game assets and opens the home screen.
+     *
+     * @param stage the primary JavaFX window
+     */
     @Override
     public void start(Stage stage) {
         for (String name : new String[]{"IBMPlexSansThai-Regular", "IBMPlexSansThai-SemiBold", "PressStart2P-Regular"}) {
@@ -239,6 +249,7 @@ public final class CatParcelApp extends Application {
         if (won) status.getStyleClass().add("success");
     }
 
+    /** Releases audio resources when the application stops. */
     @Override
     public void stop() { sound.close(); }
 }

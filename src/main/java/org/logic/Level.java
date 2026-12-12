@@ -3,14 +3,31 @@ package org.logic;
 import java.util.List;
 
 /**
- * # wall, space floor, @ cat, C cardboard, R rolling crate, B briefcase,
- * F fruit, T spares, H cargo, M sealed. Pads: . any, c cardboard, r rolling.
+ * A level blueprint with an initial map and a completion rule.
+ * Each row has one character per cell. Use {@code #} for walls, a space for floors,
+ * and {@code @} for the cat. Parcel markers are {@code C}, {@code R}, {@code B},
+ * {@code F}, {@code T}, {@code H}, and {@code M}. Pads use {@code .} for all parcels,
+ * {@code c} for cardboard, or {@code r} for rolling crates.
+ *
+ * @param name the title on the board and map
+ * @param order the objective text shown to the player
+ * @param rows the rectangular map, stored as an immutable list
+ * @param goal the rule that checks completion
  */
 public record Level(String name, String order, List<String> rows, LevelGoal goal) {
+    /**
+     * Creates a level and takes a read-only copy of the map.
+     *
+     * @param name the display title
+     * @param order the objective text
+     * @param rows the rectangular map before play
+     * @param goal the completion rule
+     */
     public Level {
         rows = List.copyOf(rows);
     }
 
+    /** The 25 playable levels in the order shown on the campaign map. */
     public static final List<Level> CAMPAIGN = List.of(
         new Level("พัสดุชิ้นแรก", "เข็นกล่องกระดาษลงช่องรูปกล่อง", List.of(
             "#########",

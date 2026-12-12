@@ -1,3 +1,6 @@
+import org.gradle.external.javadoc.JavadocMemberLevel
+import org.gradle.external.javadoc.StandardJavadocDocletOptions
+
 plugins {
     application
 }
@@ -30,6 +33,18 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(17)
 }
 tasks.test { useJUnitPlatform() }
+
+tasks.javadoc {
+    (options as StandardJavadocDocletOptions).apply {
+        encoding = "UTF-8"
+        charSet = "UTF-8"
+        docEncoding = "UTF-8"
+        memberLevel = JavadocMemberLevel.PACKAGE
+        windowTitle = "Cat Parcel API"
+        docTitle = "Cat Parcel API"
+        noTimestamp(true)
+    }
+}
 
 tasks.jar {
     archiveFileName.set("CatParcel.jar")

@@ -8,6 +8,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import org.logic.*;
 
+/** Renders a board as a JavaFX grid of layered pixel sprites. */
 final class BoardView extends GridPane {
     private static final int TILE = 64;
     private static final Map<Class<? extends Crate>, ParcelArt> MISSION_PARCELS = Map.of(
@@ -23,16 +24,36 @@ final class BoardView extends GridPane {
     );
     private final Map<String, Image> images = new HashMap<>();
 
+    /**
+     * Visual information shared by board tiles and the on-screen legend.
+     *
+     * @param sprite the asset name without its file extension
+     * @param label the display name
+     * @param hint the short rule shown in the legend
+     */
     record ParcelArt(String sprite, String label, String hint) {}
 
+    /**
+     * Looks up the visual details of a mission parcel.
+     *
+     * @param crate the parcel instance
+     * @return its visual details or {@code null} for a standard parcel
+     */
     static ParcelArt missionCrateArt(Crate crate) {
         return MISSION_PARCELS.get(crate.getClass());
     }
 
+    /**
+     * Looks up the sprite and legend for a delivery pad.
+     *
+     * @param type the delivery pad type
+     * @return its visual details or {@code null} for a cell without a pad
+     */
     static ParcelArt targetArt(TargetType type) {
         return PAD_ART.get(type);
     }
 
+    /** Preloads board sprites before the first draw. */
     BoardView() {
         for (String key : new String[]{"cat", "wall", "floor", "box", "cart", "briefcase", "pad-mismatch"}) {
             images.put(key, loadSprite(key, TILE));
@@ -46,6 +67,13 @@ final class BoardView extends GridPane {
         getStyleClass().add("board");
     }
 
+    /**
+     * Creates a display node for an already loaded board sprite.
+     *
+     * @param key the sprite asset name
+     * @param size the display size in pixels
+     * @return the image view
+     */
     ImageView sprite(String key, int size) {
         ImageView view = new ImageView(images.get(key));
         view.setFitWidth(size);
@@ -54,6 +82,11 @@ final class BoardView extends GridPane {
         return view;
     }
 
+    /**
+     * Loads the cat at an integer scale for the home and mission screens.
+     *
+     * @return the enlarged pixel-art image view
+     */
     ImageView homeCat() {
         // Decode at an integer multiple of the 32 px sprite, before JavaFX lays it out.
         ImageView view = new ImageView(loadSprite("cat", 160));
@@ -66,6 +99,11 @@ final class BoardView extends GridPane {
                 size, size, true, false);
     }
 
+    /**
+     * Redraws floors, walls, delivery pads, parcels and the cat from the current board state.
+     *
+     * @param board the board to display
+     */
     void draw(Board board) {
         getChildren().clear();
         for (int y = 0; y < board.height(); y++) {
