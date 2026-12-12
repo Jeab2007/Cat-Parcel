@@ -1,0 +1,138 @@
+@startuml
+class org.ui.MenuArtwork {
+~ {static} ImageView home()
+~ {static} Pane missionScene(String,ImageView)
+~ {static} Canvas route(int,int,Point2D[])
+~ {static} Canvas lock()
+~ {static} Canvas missionFlag()
+- {static} Image load(String,int,int)
+- {static} void road(GraphicsContext,Point2D[],int,String,double)
+}
+
+class org.ui.BoardView {
+- {static} int TILE
+- {static} Map<Class<? extends Crate>,ParcelArt> MISSION_PARCELS
+- {static} Map<TargetType,ParcelArt> PAD_ART
+- Map<String,Image> images
+~ {static} ParcelArt missionCrateArt(Crate)
+~ {static} ParcelArt targetArt(TargetType)
+~ ImageView sprite(String,int)
+~ ImageView homeCat()
+- Image loadSprite(String,int)
+~ void draw(Board)
+- String crateArt(Crate)
+}
+
+
+class org.ui.BoardView$ParcelArt {
+- String sprite
+- String label
+- String hint
++ String label()
++ String sprite()
++ String hint()
+}
+
+
+class org.ui.MissionRequest {
+- String speaker
+- String dialogue
+- String hint
+- String artwork
+- {static} Map<Integer,MissionRequest> BY_LEVEL
+~ {static} MissionRequest forLevel(int)
++ String artwork()
++ String speaker()
++ String hint()
++ String dialogue()
+}
+
+
+class org.ui.MenuScreens {
+- {static} int MAP_WIDTH
+- {static} int ROW_HEIGHT
+- {static} int PER_ROW
+~ {static} Parent home(ImageView,Runnable)
+~ {static} Parent missionIntro(int,MissionRequest,ImageView,Runnable,Runnable)
+~ {static} Parent levelMap(CampaignProgress,IntConsumer,Runnable)
+- {static} Point2D stop(int)
+- {static} Label label(String,String)
+- {static} Button button(String,String,Runnable)
+}
+
+
+class org.ui.GameSound {
+- Clip push
+- Clip delivered
+- boolean enabled
+- Clip load(String)
+~ void toggle()
+~ boolean enabled()
+~ void playPush(boolean)
+~ void close()
+}
+
+
+class org.ui.CatParcelApp {
+- BoardView boardView
+- HBox cardboardLegend
+- HBox briefcaseLegend
+- HBox rollingLegend
+- VBox specialLegend
+- VBox targetLegend
+- Region orderSpacer
+- GameSound sound
+- Label title
+- Label brief
+- Label ticket
+- Label progress
+- Label status
+- Button undo
+- Button reset
+- Button next
+- Button audio
+- CampaignProgress campaign
+- Scene scene
+- Parent gameScreen
+- int levelIndex
+- Board board
++ void start(Stage)
+- Parent createHomeScreen()
+- void showLevelMap()
+- void openLevel(int)
+- void startLevel(int)
+- Parent createGameScreen()
+- HBox legend(String,String,String)
+- {static} Label label(String,String)
+- {static} HBox row(double,javafx.scene.Node)
+- {static} Region spacer()
+- {static} Button button(String,Runnable)
+- void keyPressed(KeyEvent)
+- void move(Direction)
+- void undo()
+- void reset()
+- void updateLegends()
+- void showLegend(Region,boolean)
+- void advance()
+- void toggleSound()
+- void refresh(String)
++ void stop()
+}
+
+
+class org.ui.CampaignProgress {
+- Path file
+- int total
+- int completed
+~ int completed()
+~ boolean canPlay(int)
+~ void finish(int)
+}
+
+
+
+
+javafx.scene.layout.GridPane <|-- org.ui.BoardView
+org.ui.BoardView +.. org.ui.BoardView$ParcelArt
+javafx.application.Application <|-- org.ui.CatParcelApp
+@enduml

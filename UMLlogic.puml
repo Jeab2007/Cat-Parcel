@@ -1,0 +1,144 @@
+@startuml
+class org.logic.Briefcase {
++ Position destination(Board,Direction)
+}
+
+class org.logic.RollingCrateGoal {
++ boolean isComplete(Board)
+}
+
+class org.logic.Position {
+- int x
+- int y
++ Position step(Direction)
++ int x()
++ int y()
+}
+
+
+interface org.logic.LevelGoal {
+~ boolean isComplete(Board)
+}
+
+class org.logic.CardboardCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.AllCratesGoal {
++ boolean isComplete(Board)
+}
+
+class org.logic.RollingCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.CargoCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.SparePartsCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.CardboardCrateGoal {
++ boolean isComplete(Board)
+}
+
+class org.logic.SealedCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.FruitCrate {
++ Position destination(Board,Direction)
+}
+
+class org.logic.Level {
+- String name
+- String order
+- List<String> rows
+- LevelGoal goal
++ {static} List<Level> CAMPAIGN
+- {static} Level deliverAll(String,String,String)
++ List<String> rows()
++ LevelGoal goal()
++ String order()
++ String name()
+}
+
+
+enum org.logic.Direction {
++  UP
++  DOWN
++  LEFT
++  RIGHT
+~ int dx
+~ int dy
+}
+
+class org.logic.Board {
+- Level level
+- List<Crate> crates
+- Deque<Move> history
+- Position player
++ int width()
++ int height()
++ Position player()
++ List<Crate> crates()
++ int steps()
++ boolean isComplete()
+- char tile(Position)
++ boolean isWall(Position)
++ boolean isTarget(Position)
++ TargetType targetType(Position)
++ EnumSet<TargetType> targetTypes()
++ boolean isDelivered(Crate)
++ Crate crateAt(Position)
++ boolean isFree(Position)
++ boolean move(Direction)
++ boolean undo()
+}
+
+
+class org.logic.Board$Move {
+- Position playerBefore
+- Crate pushed
+- Position crateBefore
++ Position playerBefore()
++ Position crateBefore()
++ Crate pushed()
+}
+
+
+enum org.logic.TargetType {
++  NONE
++  ANY
++  CARDBOARD
++  ROLLING
+~ {static} TargetType fromTile(char)
+~ boolean accepts(Crate)
+}
+
+
+abstract class org.logic.Crate {
+- Position position
++ Position position()
+~ void moveTo(Position)
+# Position oneCell(Board,Direction)
++ {abstract}Position destination(Board,Direction)
+}
+
+
+
+
+org.logic.Crate <|-- org.logic.Briefcase
+org.logic.LevelGoal <|.. org.logic.RollingCrateGoal
+org.logic.Crate <|-- org.logic.CardboardCrate
+org.logic.LevelGoal <|.. org.logic.AllCratesGoal
+org.logic.Crate <|-- org.logic.RollingCrate
+org.logic.Crate <|-- org.logic.CargoCrate
+org.logic.Crate <|-- org.logic.SparePartsCrate
+org.logic.LevelGoal <|.. org.logic.CardboardCrateGoal
+org.logic.Crate <|-- org.logic.SealedCrate
+org.logic.Crate <|-- org.logic.FruitCrate
+org.logic.Board +.. org.logic.Board$Move
+@enduml
